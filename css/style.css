@@ -159,7 +159,7 @@ body.menu-open{overflow:hidden}
 .note-card__body{display:flex;flex-direction:column;gap:8px;padding:18px 20px 22px}
 .meta{display:flex;gap:10px;font-family:var(--caps);font-weight:600;font-size:15px;letter-spacing:.08em;line-height:1.2}
 .meta .date{color:var(--gold)}.meta .cat{color:var(--sub);letter-spacing:.1em}
-.note-card__title{font-family:var(--mincho);font-weight:600;font-size:16px;line-height:1.65;color:var(--navy);letter-spacing:.02em}
+.note-card__title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-family:var(--mincho);font-weight:600;font-size:16px;line-height:1.65;color:var(--navy);letter-spacing:.02em}
 #news .inner .btn{margin-top:8px}
 
 /* concept */
