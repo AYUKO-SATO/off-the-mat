@@ -156,7 +156,7 @@ body.menu-open{overflow:hidden}
 .note-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--rule);transition:transform .4s var(--ease),box-shadow .4s}
 .note-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(31,58,74,.08)}
 .note-card img{width:100%;height:auto;aspect-ratio:1280/670;object-fit:cover}
-.note-card__body{display:flex;flex-direction:column;gap:8px;padding:18px 20px 22px}
+.note-card__body{display:flex;flex-direction:column;gap:4px;padding:14px 18px 16px}
 .meta{display:flex;gap:10px;font-family:var(--caps);font-weight:600;font-size:15px;letter-spacing:.08em;line-height:1.2}
 .meta .date{color:var(--gold)}.meta .cat{color:var(--sub);letter-spacing:.1em}
 .note-card__title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-family:var(--mincho);font-weight:600;font-size:16px;line-height:1.65;color:var(--navy);letter-spacing:.02em}
