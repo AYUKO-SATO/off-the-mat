@@ -49,23 +49,30 @@
     update();
   });
 
-  /* ---------- accordion & faq ---------- */
+  /* ---------- accordion & faq (height animated, works in all browsers) ---------- */
+  const toggle = (wrap, panel, btn, open) => {
+    const from = panel.getBoundingClientRect().height;
+    wrap.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    if (reduce) return;
+    const to = open ? panel.scrollHeight : 0;
+    panel.style.height = from + 'px';
+    panel.offsetHeight; // reflow
+    panel.style.height = to + 'px';
+    const done = () => { panel.style.height = ''; panel.removeEventListener('transitionend', done); };
+    panel.addEventListener('transitionend', done);
+  };
   $$('.acc').forEach(acc => {
-    const b = $('.acc__btn', acc);
+    const b = $('.acc__btn', acc), p = $('.acc__panel', acc);
     b.addEventListener('click', () => {
       const open = !acc.classList.contains('is-open');
-      acc.classList.toggle('is-open', open);
-      b.setAttribute('aria-expanded', String(open));
+      toggle(acc, p, b, open);
       b.firstChild.textContent = open ? '資格・経歴を閉じる' : '資格・経歴を見る';
     });
   });
   $$('.faq__item').forEach(it => {
-    const q = $('.faq__q', it);
-    q.addEventListener('click', () => {
-      const open = !it.classList.contains('is-open');
-      it.classList.toggle('is-open', open);
-      q.setAttribute('aria-expanded', String(open));
-    });
+    const q = $('.faq__q', it), a = $('.faq__a', it);
+    q.addEventListener('click', () => toggle(it, a, q, !it.classList.contains('is-open')));
   });
 
   /* ---------- calendar zoom ---------- */
