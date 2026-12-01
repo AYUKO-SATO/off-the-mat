@@ -23,7 +23,14 @@
     slides[cur].classList.remove('is-active'); heroDots[cur].classList.remove('is-active');
     cur = (i + slides.length) % slides.length;
     slides[cur].classList.add('is-active'); heroDots[cur].classList.add('is-active');
+    setLink();
   };
+  const heroLink = $('.hero__link'), defHref = heroLink.href, defLabel = heroLink.getAttribute('aria-label');
+  function setLink() {   // slide-specific destination (RYT200 slide → LINE)
+    const s = slides[cur];
+    heroLink.href = s.dataset.href || defHref;
+    heroLink.setAttribute('aria-label', s.dataset.label || defLabel);
+  }
   if (!reduce) setInterval(() => show(cur + 1), 5500);
 
   /* ---------- generic scroll-snap sliders ---------- */
