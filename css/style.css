@@ -211,7 +211,7 @@ body.menu-open{overflow:hidden}
 .cls__for .tag{flex:none;line-height:1.5}
 .tag{background:var(--navy);color:#fff;font-size:16px;padding:2px 8px;border-radius:2px;letter-spacing:.04em}
 .info{background:var(--ivory);padding:16px;display:flex;flex-direction:column;gap:6px}
-.info > div{display:flex;gap:14px}
+.info > div{display:flex;gap:20px}
 .info dt{font-weight:700;color:var(--gold);flex:none;letter-spacing:.04em}
 .info dd{letter-spacing:.02em}
 
