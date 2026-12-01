@@ -109,6 +109,7 @@ body.menu-open{overflow:hidden}
 .hero__info em{font-style:normal;font-weight:700;color:var(--goldL);letter-spacing:.04em}
 .hero__info strong{font-size:20px}
 .hero__info .sep{width:1px;height:16px;background:rgba(255,255,255,.5)}
+.hero__link{position:absolute;inset:0;z-index:2}
 .hero__mark{position:absolute;top:20px;right:16px;z-index:3;width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .hero__mark img{width:70px;height:70px}
 .hero__dots{position:absolute;left:24px;bottom:28px;z-index:3;display:flex;gap:8px;align-items:center}
