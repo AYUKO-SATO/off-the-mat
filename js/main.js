@@ -31,7 +31,24 @@
     heroLink.href = s.dataset.href || defHref;
     heroLink.setAttribute('aria-label', s.dataset.label || defLabel);
   }
-  if (!reduce) setInterval(() => show(cur + 1), 5500);
+  // auto-advance; pauses while touched/hovered; swipe left/right to change slides.
+  // A swipe never opens the link — only a short, still tap does.
+  let timer = null, paused = false;
+  const start = () => { if (reduce) return; clearInterval(timer); timer = setInterval(() => { if (!paused) show(cur + 1); }, 5500); };
+  start();
+  const heroEl = $('.hero');
+  let sx = 0, sy = 0, moved = false;
+  heroEl.addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; moved = false; paused = true; }, { passive: true });
+  heroEl.addEventListener('touchmove', e => { const t = e.touches[0]; if (Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10) moved = true; }, { passive: true });
+  heroEl.addEventListener('touchend', e => {
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(cur + (dx < 0 ? 1 : -1)); start(); }
+    setTimeout(() => { paused = false; }, 1200);
+  });
+  heroLink.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } });
+  heroEl.addEventListener('mouseenter', () => { paused = true; });
+  heroEl.addEventListener('mouseleave', () => { paused = false; });
+  $$('#heroDots i').forEach((d, i) => d.addEventListener('click', () => { show(i); start(); }));
 
   /* ---------- generic scroll-snap sliders ---------- */
   $$('[data-slider]').forEach(sl => {
