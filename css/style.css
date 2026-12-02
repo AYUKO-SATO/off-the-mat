@@ -116,7 +116,7 @@ body.menu-open{overflow:hidden}
 .hero__mark img{width:70px;height:70px}
 .hero__dots{position:absolute;left:24px;bottom:22px;z-index:3;display:flex;gap:0;align-items:center}
 .hero__dots i{display:block;width:10px;height:2px;background:rgba(255,255,255,.45);transition:width .5s var(--ease),background .5s;box-sizing:content-box;padding:10px 4px;background-clip:content-box;cursor:pointer}
-.hero__dots i.is-active{width:28px;background:#fff}
+.hero__dots i.is-active{width:28px;background-color:#fff}
 
 /* hero band */
 .hero-band{padding:28px 24px 40px;display:flex;flex-direction:column;gap:12px;background:var(--ivory)}
