@@ -119,6 +119,10 @@
 
   /* ---------- fixed bar: show after hero ---------- */
   const bar = $('#fixbar'), hero = $('.hero');
-  const onScroll = () => bar.classList.toggle('is-show', hero.getBoundingClientRect().bottom < 0);
+  const head = $('#header');
+  const onScroll = () => {
+    bar.classList.toggle('is-show', hero.getBoundingClientRect().bottom < 0);
+    head.classList.toggle('is-solid', hero.getBoundingClientRect().bottom < 70);
+  };
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 })();
