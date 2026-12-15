@@ -207,11 +207,9 @@ body.menu-open{overflow:hidden}
 .ryt__info{width:100%}
 
 /* concept */
-.oval{width:250px;height:326px;position:relative}
-.oval::before{content:"";position:absolute;inset:-9px -12px;border:1px solid var(--gold);border-radius:50%;opacity:.7}
-.oval img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:50%}
+.concept__photo,.concept__photo img{width:100%;display:block}
 .body{display:grid;gap:18px}
-#concept{gap:34px}#concept .body{margin-top:2px}
+
 
 /* instructors */
 .prof{width:100%}

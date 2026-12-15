@@ -4,7 +4,7 @@
 import json, os
 from urllib.parse import quote
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-V = 40
+V = 41
 RES = 'https://tol-app.jp/s/offthematyoyaku'
 LINE = 'https://lin.ee/T4uqOp0'
 IG = 'https://www.instagram.com/offthematjapan/'
@@ -223,7 +223,7 @@ html = f'''<!doctype html>
 </section>
 
 <section class="ryt" id="ryt200">
-  <img class="ryt__photo" src="img/n/dance-wide.webp" alt="砂丘でバランスのポーズをとるノーマン英代" loading="lazy">
+  <img class="ryt__photo" src="img/n/ryt.webp" alt="木の上に座るノーマン英代" loading="lazy">
   <div class="sec">
     {h2('Teacher Training','全米ヨガアライアンス認定<br>RYT200 指導者養成コース')}
     <div class="ryt__lead"><img src="img/ryt200-sample.png" alt="RYT200マーク（見本・差し替え予定）" width="96" height="96" loading="lazy"><p>ヨガが好き。一生続けるヨガだから、きちんと学びたい。そんな想いに応える少人数制のコースです。</p></div>
@@ -235,7 +235,7 @@ html = f'''<!doctype html>
 
 <section class="sec" id="concept">
   {h2('Concept','OFF THE MATという名前')}
-  <figure class="oval reveal"><img src="img/n/concept.webp" alt="砂丘に座り、遠くを眺めるノーマン英代" loading="lazy"></figure>
+  <figure class="concept__photo reveal"><img src="img/n/concept.webp" alt="砂丘でヨガのポーズをとるノーマン英代" loading="lazy"></figure>
   <div class="body">
     <p>ヨガは、マットの上だけで終わるものではありません。呼吸を感じ、自分の心と身体に気づく時間は、マットを降りたあとの毎日でこそ活きてきます。</p>
     <p>公民館やお寺、もと小学校のホール。身近な場所で続けて約20年。仕事帰りの方も、子育て中の方も、もっと深く学びたい方も、ひとりひとりの「心地よい」を一緒に見つけていきます。</p>
@@ -321,5 +321,6 @@ def keep(m):  # 最後の4文字（「います。」など）だけをまとめ
     return m.group(0) if len(t) < 14 else m.group(1) + t[:-4] + '<span class="nb">' + t[-4:] + '</span>' + m.group(3)
 head, body = html.split('<body', 1)
 html = head + '<body' + re.sub(r'(<(?:p|dd|h3|button)(?: [^>]*)?>(?:[^<]*<br>)*)([^<>\n]+)(</(?:p|dd|h3|button)>)', keep, body)
+html = re.sub(r'(img/n/[\w-]+\.(?:webp|png))(?=")', lambda m: f'{m.group(1)}?v={V}', html)  # 画像の差し替えがすぐ反映されるように
 open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(html)
 print('lessons', len(LESSONS), 'bytes', len(html))
