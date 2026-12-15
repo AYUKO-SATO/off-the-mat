@@ -112,8 +112,8 @@ body.menu-open{overflow:hidden}
 .blob i{position:absolute;inset:6px;background:var(--white);border-radius:58% 42% 55% 45%/46% 58% 42% 54%;animation:morph 7s ease-in-out infinite alternate}
 .blob p{position:relative}
 .b1{left:-8px;top:0}.b2{right:-8px;top:100px}.b3{left:-8px;top:200px}.b4{right:-8px;top:300px}.b5{left:-8px;top:400px}
-.b2 i,.b5 i{background:var(--greige);animation-duration:8s;animation-delay:-2s}
-.b3 i{background:var(--ivory);animation-duration:9s;animation-delay:-4s}
+.b2 i,.b5 i{background:#F8EFEA;animation-duration:8s;animation-delay:-2s}
+.b3 i{background:var(--white);animation-duration:9s;animation-delay:-4s}
 .b4 i{animation-duration:7.5s;animation-delay:-3s}
 @keyframes morph{
   33%{border-radius:42% 58% 38% 62%/58% 40% 60% 42%;transform:rotate(8deg) scale(1.04)}
