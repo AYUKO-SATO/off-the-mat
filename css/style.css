@@ -248,6 +248,7 @@ body.menu-open{overflow:hidden}
 .places h3{font:400 18px/1.5 var(--ja);letter-spacing:.04em}
 .places p{font-size:15px;line-height:1.6;color:var(--sub)}
 .places a{flex:none;width:48px;height:62px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:14px;color:var(--goldText);transition:background .3s}
+.places a{font:400 14px/1 var(--en);letter-spacing:.03em}
 .places a:hover{background:var(--pink)}
 
 /* column / instagram */
