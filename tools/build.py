@@ -4,7 +4,7 @@
 import json, os
 from urllib.parse import quote
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-V = 32
+V = 33
 RES = 'https://tol-app.jp/s/offthematyoyaku'
 LINE = 'https://lin.ee/T4uqOp0'
 IG = 'https://www.instagram.com/offthematjapan/'
@@ -17,17 +17,17 @@ LESSONS = [
        rows=[('担当','神崎 明子'),('日時','火曜 19:30–20:30'),('会場','香寺中央公民館 2階和室'),('料金','月2回 2,500円<br>月4回 4,000円')]),
   dict(group='monthly', img='evening-wide', tag='月謝制', name='香寺クラス 木曜', desc='同じ畳のお部屋で、少し長めの90分。呼吸とポーズをゆっくり深めていきます。',
        rows=[('担当','大西 景子'),('日時','木曜 19:00–20:30'),('会場','香寺中央公民館 2階和室'),('料金','4クラス 5,500円')]),
-  dict(group='monthly', img='ayurveda', tag='月額スクール', name='365ヨガ<br>アーユルヴェーダ', desc='ヨガとアーユルヴェーダを、毎月コツコツ学んで身につけていくコースです。',
+  dict(group='monthly', img='ayurveda', tag='月額制', name='365ヨガ<br>アーユルヴェーダ', desc='ヨガとアーユルヴェーダを、毎月コツコツ学んで身につけていくコースです。',
        rows=[('日時','月曜（月2回）10:00–11:30<br>土曜（月2回）10:00–11:30<br>第2日曜 10:00–11:45<br>第4日曜 15:00–16:45'),('会場','月・土 辻井スタジオDD<br>日 花北市民センター'),('料金','お問い合わせください')]),
-  dict(group='drop', img='hall', tag='1回から', name='市川クラス', desc='自然に囲まれた、もと小学校のホールで。窓の外の緑を感じながら基礎を学びます。',
+  dict(group='drop', img='hall', tag='単発', name='市川クラス', desc='自然に囲まれた、もと小学校のホールで。窓の外の緑を感じながら基礎を学びます。',
        rows=[('担当','ロウ 眞実'),('日時','金曜 10:00–11:20'),('会場','旧おばた小学校<br>多目的ホール'),('料金','1クラス 1,500円')]),
-  dict(group='drop', img='temple', tag='毎月1回', name='雲松寺ヨガ', desc='お寺の静けさの中で呼吸を深め、心とからだを整えるヨガの時間です。',
+  dict(group='drop', img='temple', tag='単発・毎月1回', name='雲松寺ヨガ', desc='お寺の静けさの中で呼吸を深め、心とからだを整えるヨガの時間です。',
        rows=[('日時','第1日曜 16:00–17:00<br>※8月はお休み'),('会場','雲松寺（駐車場あり）<br>姫路市河間町19'),('料金','1クラス 1,500円')]),
-  dict(group='drop', img='foot', tag='毎月1回', name='もみもみヨガ', desc='足裏をもみほぐすセルフケアとヨガの組み合わせ。足もみの専門講師をお招きします。',
+  dict(group='drop', img='foot', tag='単発・毎月1回', name='もみもみヨガ', desc='足裏をもみほぐすセルフケアとヨガの組み合わせ。足もみの専門講師をお招きします。',
        rows=[('日時','最終金曜 10:00–11:30'),('会場','花北市民ひろば<br>和室またはホール'),('料金','1クラス 1,500円')]),
-  dict(group='drop', img='restorative', tag='少人数', name='リストラティブヨガ＋瞑想', desc='道具に身をあずけて、深く休むヨガ。瞑想が初めての方にも、身近に感じていただけます。',
+  dict(group='drop', img='restorative', tag='単発・少人数', name='リストラティブヨガ＋瞑想', desc='道具に身をあずけて、深く休むヨガ。瞑想が初めての方にも、身近に感じていただけます。',
        rows=[('担当','ノーマン 英代'),('日時','12月14日（月）10:00–11:30'),('会場','野里（プレミアムクラス）'),('料金','お問い合わせください')]),
-  dict(group='drop', img='korea', tag='少人数', name='韓ヨガ', desc='韓国語も一緒に学べるヨガ。からだを動かしながら、ことばにもふれる朝の時間です。',
+  dict(group='drop', img='korea', tag='単発・少人数', name='韓ヨガ', desc='韓国語も一緒に学べるヨガ。からだを動かしながら、ことばにもふれる朝の時間です。',
        rows=[('担当','金 ミラ'),('日時','水曜 10:00–11:30'),('会場','野里（プレミアムクラス）'),('料金','お問い合わせください')]),
 ]
 TEACHERS = [('神崎 明子','香寺クラス 火曜'),('大西 景子','香寺クラス 木曜'),('ロウ 眞実','市川クラス'),('金 ミラ','韓ヨガ')]
@@ -57,7 +57,7 @@ def lesson(l):
     rows = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in l['rows'])
     return f'''
         <article class="lesson">
-          <div class="lesson__img"><img src="img/n/{l['img']}.webp" alt="{l['name'].replace('<br>','・')}のイメージ" loading="lazy"><span class="lesson__tag">{l['tag']}</span></div>
+          <div class="lesson__img"><img src="img/n/{l['img']}.webp" alt="{l['name'].replace('<br>','・')}のイメージ" loading="lazy"><span class="lesson__tag kind--{l['group']}">{l['tag']}</span></div>
           <div class="lesson__body"><h4>{l['name']}</h4><p>{l['desc']}</p><dl>{rows}</dl><a class="lesson__link" href="{RES}" {EXT}>このクラスを予約する</a></div>
         </article>'''
 def group(key): return ''.join(lesson(l) for l in LESSONS if l['group'] == key)
@@ -179,12 +179,12 @@ html = f'''<!doctype html>
   {h2('Lesson','レッスン')}
   <p class="lead">続けて通うクラスと、行きたい日に1回から参加できるクラスがあります。</p>
   <div class="lgroup">
-    <h3>続けて通う<small>月謝・月額</small></h3>
+    <h3><small class="kind kind--monthly">月謝・月額</small>続けて通う</h3>
     <div class="slider" data-slider><div class="slider__track">{group('monthly')}
       </div>{NAV}</div>
   </div>
   <div class="lgroup">
-    <h3>1回から参加できる<small>単発</small></h3>
+    <h3><small class="kind kind--drop">単発</small>1回から参加できる</h3>
     <div class="slider" data-slider><div class="slider__track">{group('drop')}
       </div>{NAV}</div>
   </div>
