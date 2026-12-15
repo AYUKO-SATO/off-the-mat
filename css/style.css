@@ -90,16 +90,19 @@ body.menu-open{overflow:hidden}
 /* first step */
 .first{padding:22px var(--side) 44px;display:grid;gap:12px;background:var(--ivory)}
 .first .btns{margin-top:10px}
-.trial{position:relative;display:block;height:142px;overflow:hidden}
+.trial{position:relative;display:block;height:152px;overflow:hidden}
 .trial img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
 .trial:hover img{transform:scale(1.04)}
 .trial::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,241,235,.95) 42%,rgba(246,241,235,0) 80%)}
 .trial span{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;padding-left:20px;line-height:1.6}
 .trial small{font-size:14px;color:var(--goldText);font-weight:500}
+.trial .trial__tag{align-self:flex-start;line-height:1;padding:6px 9px;letter-spacing:.04em;border:1px solid var(--goldFill);margin-bottom:5px}
+.trial .trial__tag--monthly{background:var(--goldFill);color:#fff}
+.trial .trial__tag--drop{background:var(--white);color:var(--goldText);border-color:var(--gold)}
 .trial strong{font:400 22px/1.5 var(--ja);letter-spacing:.08em}
 
 .trial--dune img{object-position:50% 28%}
-.trial em{display:flex;align-items:baseline;gap:5px;font-style:normal;font-size:15px;font-weight:500;line-height:1;margin-top:8px}
+.trial em{display:flex;align-items:baseline;gap:5px;font-style:normal;font-size:15px;font-weight:500;line-height:1;margin-top:5px}
 .trial em b{font:500 30px/1 var(--ja);letter-spacing:.02em;color:var(--goldText)}
 /* news */
 .news{padding:30px var(--side) 40px}
