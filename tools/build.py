@@ -4,7 +4,7 @@
 import json, os
 from urllib.parse import quote
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-V = 37
+V = 38
 RES = 'https://tol-app.jp/s/offthematyoyaku'
 LINE = 'https://lin.ee/T4uqOp0'
 IG = 'https://www.instagram.com/offthematjapan/'
@@ -168,7 +168,7 @@ html = f'''<!doctype html>
     {h2('Reasons','選ばれる理由')}
     <dl>
       <div><dt>約20年</dt><dd>香寺のクラスは約20年。地域に根づいて続けてきた教室です。</dd></div>
-      <div><dt>認定校</dt><dd>全米ヨガアライアンス認定校として、確かな学びを毎回のクラスに活かしています。</dd></div>
+      <div><dt>認定校</dt><dd>全米ヨガアライアンスの認定校。確かな学びを毎回のクラスに活かします。</dd></div>
       <div><dt>5人の講師</dt><dd>それぞれに持ち味のある講師が担当。自分に合うクラスと出会えます。</dd></div>
       <div><dt>1回から</dt><dd>月謝で通うクラスも、行きたい日だけのクラスも。暮らしに合わせて選べます。</dd></div>
     </dl>
@@ -316,12 +316,9 @@ html = f'''<!doctype html>
 '''
 # 最終行が「です。」だけにならないよう、文末のひとことをまとめて折り返す
 import re
-def keep(m):
+def keep(m):  # 最後の4文字（「います。」など）だけをまとめる。長くまとめると途中で不自然に改行されるため増やさない
     t = m.group(2)
-    for n in range(5, 12):  # 言葉の切れ目（ひらがな・句読点のあとの漢字/カナ/英数）を探す
-        if len(t) > n + 8 and re.match(r'[ぁ-ん、。）]', t[-n-1]) and re.match(r'[一-龥ァ-ヴA-Za-z0-9「]', t[-n]):
-            return m.group(1) + t[:-n] + '<span class="nb">' + t[-n:] + '</span>' + m.group(3)
-    return m.group(0)
+    return m.group(0) if len(t) < 14 else m.group(1) + t[:-4] + '<span class="nb">' + t[-4:] + '</span>' + m.group(3)
 head, body = html.split('<body', 1)
 html = head + '<body' + re.sub(r'(<(?:p|dd|h3|button)(?: [^>]*)?>(?:[^<]*<br>)*)([^<>\n]+)(</(?:p|dd|h3|button)>)', keep, body)
 open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(html)
