@@ -4,7 +4,7 @@
 import json, os
 from urllib.parse import quote
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-V = 36
+V = 37
 RES = 'https://tol-app.jp/s/offthematyoyaku'
 LINE = 'https://lin.ee/T4uqOp0'
 IG = 'https://www.instagram.com/offthematjapan/'
@@ -137,8 +137,8 @@ html = f'''<!doctype html>
 </section>
 
 <section class="first">
-  <a class="trial" href="{RES}" {EXT}><img src="img/n/dune-wide.webp" alt="" loading="lazy"><span><small>続けて通う</small><strong>香寺クラス</strong>月2回 2,500円から</span></a>
-  <a class="trial" href="{RES}" {EXT}><img src="img/n/hall.webp" alt="" loading="lazy"><span><small>1回から参加</small><strong>単発クラス</strong>1回 1,500円</span></a>
+  <a class="trial trial--dune" href="{RES}" {EXT}><img src="img/n/dune-wide.webp" alt="" loading="lazy"><span><small>続けて通う</small><strong>香寺クラス</strong><em>月2回<b>2,500</b>円から</em></span></a>
+  <a class="trial" href="{RES}" {EXT}><img src="img/n/hall.webp" alt="" loading="lazy"><span><small>1回から参加</small><strong>単発クラス</strong><em>1回<b>1,500</b>円</em></span></a>
   <div class="btns">{btn(RES,'体験レッスンを予約する')}{btn('#lesson','レッスン一覧を見る','line',False)}</div>
 </section>
 
