@@ -4,7 +4,7 @@
 import json, os
 from urllib.parse import quote
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-V = 45
+V = 46
 RES = 'https://tol-app.jp/s/offthematyoyaku'
 LINE = 'https://lin.ee/T4uqOp0'
 IG = 'https://www.instagram.com/offthematjapan/'
@@ -265,7 +265,7 @@ html = f'''<!doctype html>
 
 <section class="sec bg-ivory" id="place">
   {h2('Place','開催会場')}
-  <ul class="places">{''.join(f'<li><div><h3>{n}</h3><p>{d}</p></div><a href="https://www.google.com/maps/search/?api=1&amp;query={quote(q)}" {EXT} aria-label="MAP {n}の地図を開く"><span>M</span><span>A</span><span>P</span></a></li>' for n, d, q in PLACES)}</ul>
+  <ul class="places">{''.join(f'<li><div><h3>{n}</h3><p>{d}</p></div><a href="https://www.google.com/maps/search/?api=1&amp;query={quote(q)}" {EXT} aria-label="MAP {n}の地図を開く">MAP</a></li>' for n, d, q in PLACES)}</ul>
 </section>
 
 <section class="sec" id="column">
