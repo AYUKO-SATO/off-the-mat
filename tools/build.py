@@ -4,7 +4,7 @@
 import json, os
 from urllib.parse import quote
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-V = 34
+V = 35
 RES = 'https://tol-app.jp/s/offthematyoyaku'
 LINE = 'https://lin.ee/T4uqOp0'
 IG = 'https://www.instagram.com/offthematjapan/'
@@ -235,7 +235,7 @@ html = f'''<!doctype html>
 
 <section class="sec" id="concept">
   {h2('Concept','OFF THE MATという名前')}
-  <figure class="oval reveal"><img src="img/n/norman-dune.webp" alt="砂丘でほほえむノーマン英代" loading="lazy"></figure>
+  <figure class="oval reveal"><img src="img/n/concept.webp" alt="砂丘に座り、遠くを眺めるノーマン英代" loading="lazy"></figure>
   <div class="body">
     <p>ヨガは、マットの上だけで終わるものではありません。呼吸を感じ、自分の心と身体に気づく時間は、マットを降りたあとの毎日でこそ活きてきます。</p>
     <p>公民館やお寺、もと小学校のホール。身近な場所で続けて約20年。仕事帰りの方も、子育て中の方も、もっと深く学びたい方も、ひとりひとりの「心地よい」を一緒に見つけていきます。</p>
