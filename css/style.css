@@ -1,7 +1,7 @@
 /* OFF THE MAT – nude / greige redesign (SP first). 写真を主役に、楕円（ロゴ）を形のモチーフに。 */
 :root{
   --white:#FFFFFF; --ivory:#F6F1EB; --pink:#EFDFD7; --greige:#E8DDD2; --grey:#E2DCD4; --btn:#D2B9A5;
-  --brown:#6B5D52; --text:#4A423C; --sub:#665C54; --gold:#A98A5B; --goldText:#755C38; --rule:#DCD2C7;
+  --brown:#6B5D52; --text:#4A423C; --sub:#665C54; --gold:#B4945F; --goldFill:#92714A; --goldText:#755C38; --rule:#DCD2C7;
   --ja:"Noto Serif JP",serif; --en:"Marcellus",serif; --body:"Zen Kaku Gothic New",sans-serif;
   --ease:cubic-bezier(.22,.61,.36,1); --side:24px;
 }
@@ -64,6 +64,7 @@ body.menu-open{overflow:hidden}
 /* 見出し：英字を大きく左揃え、日本語は添える */
 .sh{width:100%}
 .sh__en{font:400 40px/1.1 var(--en);letter-spacing:.01em}
+.sh::after{content:"";display:block;width:36px;height:1px;background:var(--gold);margin-top:16px}
 .sh__ja{font:500 17px/1.6 var(--ja);letter-spacing:.08em;margin-top:8px}
 .lead,.note{width:100%}
 .note{font-size:14px;color:var(--sub);margin-top:-12px}
@@ -83,7 +84,7 @@ body.menu-open{overflow:hidden}
 .hero__link{position:absolute;inset:0;z-index:2}
 .hero__dots{position:absolute;inset:auto 20px 22px;z-index:3;display:flex}
 .hero__dots i{width:30px;height:21px;padding:10px 4px;background:var(--brown) content-box;opacity:.35;cursor:pointer;transition:opacity .5s}
-.hero__dots i.is-active{opacity:1}
+.hero__dots i.is-active{opacity:1;background-color:var(--goldFill)}
 
 /* first step */
 .first{padding:28px var(--side) 44px;display:grid;gap:12px;background:var(--ivory)}
@@ -137,9 +138,9 @@ body.menu-open{overflow:hidden}
 .slider.is-static .slider__nav{display:none}
 .dots{display:flex;gap:8px}
 .dots i{width:6px;height:8px;border-radius:50%;background:#B9AA9B;opacity:.55;transition:opacity .3s,background .3s}
-.dots i.is-active{background:var(--brown);opacity:1}
+.dots i.is-active{background:var(--gold);opacity:1}
 .arw{width:44px;height:44px;position:relative}
-.arw::after{content:"";position:absolute;left:17px;top:17px;width:10px;height:10px;border-top:1px solid var(--brown);border-right:1px solid var(--brown);transform:rotate(45deg)}
+.arw::after{content:"";position:absolute;left:17px;top:17px;width:10px;height:10px;border-top:1px solid var(--goldFill);border-right:1px solid var(--goldFill);transform:rotate(45deg)}
 .arw--prev::after{transform:rotate(-135deg)}
 .arw:disabled{opacity:.25;cursor:default}
 
@@ -148,16 +149,16 @@ body.menu-open{overflow:hidden}
 .lgroup+.lgroup{margin-top:24px}
 .lgroup .slider{min-width:0}
 .lgroup>h3{font:500 18px/1.5 var(--ja);letter-spacing:.08em;display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #CDBFB0}
-/* 通い方の区別：月謝・月額＝ベージュ塗り／単発＝白に金の枠（見出しとカードで共通） */
+/* 通い方の区別：月謝・月額＝ゴールド地に白文字／単発＝白地にゴールドの枠（見出しとカードで共通） */
 .kind{font:500 15px/1 var(--body);letter-spacing:.06em;color:var(--text);padding:9px 12px;border:1px solid transparent}
-.kind--monthly{background:var(--btn);border-color:var(--btn)}
-.kind--drop{background:var(--white);border-color:var(--gold)}
+.kind--monthly{background:var(--goldFill);border-color:var(--goldFill);color:#fff}
+.kind--drop{background:var(--white);border-color:var(--gold);color:var(--goldText)}
 .lesson{background:var(--white);display:flex;flex-direction:column}
 .lesson__img{position:relative;aspect-ratio:3/2;overflow:hidden}
 .lesson__img img{width:100%;height:100%;object-fit:cover}
 .lesson__img img[src*="temple"]{object-position:50% 100%}
 .lesson__tag{position:absolute;left:12px;top:12px;padding:6px 11px;font-size:14px;font-weight:500;line-height:1.4;color:var(--text);border:1px solid transparent}
-.lesson__tag.kind--monthly{background:var(--btn);border-color:var(--btn)}.lesson__tag.kind--drop{background:var(--white);border-color:var(--gold)}
+.lesson__tag.kind--monthly{background:var(--goldFill);border-color:var(--goldFill);color:#fff}.lesson__tag.kind--drop{background:var(--white);border-color:var(--gold);color:var(--goldText)}
 .lesson__body{flex:1;display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px}
 .lesson h4{font:500 19px/1.5 var(--ja);letter-spacing:.04em}
 .lesson__body>p{line-height:1.7}
@@ -181,7 +182,7 @@ body.menu-open{overflow:hidden}
 /* flow */
 .flow{width:100%;counter-reset:s;display:grid;gap:24px}
 .flow li{counter-increment:s;display:grid;grid-template-columns:46px 1fr;gap:2px 18px}
-.flow li::before{content:counter(s);grid-row:1/3;width:46px;height:60px;background:var(--white);border-radius:50%;display:grid;place-items:center;font:400 20px var(--en);color:var(--goldText)}
+.flow li::before{content:counter(s);grid-row:1/3;width:46px;height:60px;background:var(--white);border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:400 20px var(--en);color:var(--goldText)}
 .flow h3{font:400 19px/1.5 var(--ja);letter-spacing:.06em}
 
 /* voice */
