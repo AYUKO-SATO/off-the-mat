@@ -4,7 +4,7 @@
 import json, os
 from urllib.parse import quote
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-V = 38
+V = 39
 RES = 'https://tol-app.jp/s/offthematyoyaku'
 LINE = 'https://lin.ee/T4uqOp0'
 IG = 'https://www.instagram.com/offthematjapan/'
@@ -168,7 +168,7 @@ html = f'''<!doctype html>
     {h2('Reasons','選ばれる理由')}
     <dl>
       <div><dt>約20年</dt><dd>香寺のクラスは約20年。地域に根づいて続けてきた教室です。</dd></div>
-      <div><dt>認定校</dt><dd>全米ヨガアライアンスの認定校。確かな学びを毎回のクラスに活かします。</dd></div>
+      <div><dt>認定校</dt><dd>全米ヨガアライアンスの認定校。確かな学びを毎回のクラスに。</dd></div>
       <div><dt>5人の講師</dt><dd>それぞれに持ち味のある講師が担当。自分に合うクラスと出会えます。</dd></div>
       <div><dt>1回から</dt><dd>月謝で通うクラスも、行きたい日だけのクラスも。暮らしに合わせて選べます。</dd></div>
     </dl>
