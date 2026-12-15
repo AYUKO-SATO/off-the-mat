@@ -4,7 +4,7 @@
 import json, os
 from urllib.parse import quote
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-V = 29
+V = 31
 RES = 'https://tol-app.jp/s/offthematyoyaku'
 LINE = 'https://lin.ee/T4uqOp0'
 IG = 'https://www.instagram.com/offthematjapan/'
