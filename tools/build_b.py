@@ -4,7 +4,7 @@
 使い方: python3 tools/build_b.py"""
 from build import *
 import re
-VB = 14
+VB = 15
 T = lambda n: f'<i class="tcy">{n}</i>'  # 縦書きの中の数字を横向きに1文字分で置く
 
 def vh(ja): return f'<h2 class="vh reveal">{ja}</h2>'

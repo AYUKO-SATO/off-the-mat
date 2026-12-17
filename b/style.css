@@ -179,8 +179,9 @@ body.menu-open{overflow:hidden}
 
 .duo--name{gap:14px}
 .duo--name img{height:auto;aspect-ratio:255/284;object-position:27% 50%}
-.tate{writing-mode:vertical-rl;font:500 23px/1.75 var(--ja);letter-spacing:.14em;white-space:nowrap;display:flex;flex-direction:column}
-.tate span+span{margin-top:2.28em}
+.tate{writing-mode:vertical-rl;align-self:stretch;font:500 23px/1.75 var(--ja);font-size:clamp(22px,6.1vw,28px);letter-spacing:.34em;white-space:nowrap;display:flex;flex-direction:column}
+.tate span{align-self:flex-start}
+.tate span+span{align-self:flex-end;margin-bottom:-.75em} /* 2行目は写真の下端に揃える（句点の余白ぶんを戻す） */
 
 .prof__role{font-size:15px;color:var(--ki)}
 .prof h3{font:500 26px/1.5 var(--ja);letter-spacing:.1em}
