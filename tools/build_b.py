@@ -4,7 +4,7 @@
 使い方: python3 tools/build_b.py"""
 from build import *
 import re
-VB = 5
+VB = 11
 T = lambda n: f'<i class="tcy">{n}</i>'  # 縦書きの中の数字を横向きに1文字分で置く
 
 def vh(ja): return f'<h2 class="vh reveal">{ja}</h2>'
@@ -33,7 +33,7 @@ def blesson(l):
         <p>{l['desc']}</p><dl>{rows}</dl><a class="lesson__link" href="{RES}" {EXT}>このクラスを予約する</a>
       </article>'''
 def bgroup(key): return ''.join(blesson(l) for l in LESSONS if l['group'] == key)
-bmenu = ''.join(f'<li><a href="#{i}" data-close>{j}</a></li>' for i, e, j in MENU)
+bmenu = ''.join(f'<li><a href="#{i}" data-close>{"指導者養成" if i == "ryt200" else j}</a></li>' for i, e, j in MENU)
 
 bhtml = f'''<!doctype html>
 <html lang="ja">
@@ -77,8 +77,8 @@ bhtml = f'''<!doctype html>
 
 <section class="first">
   <div class="plans">
-    <a class="plan" href="{RES}" {EXT}><img src="../img/n/evening-wide.webp" alt="" loading="lazy"><small class="kind kind--monthly">続けて通う</small><strong>香寺クラス</strong><span>月2回</span><em><b>2,500</b>円から</em></a>
-    <a class="plan" href="{RES}" {EXT}><img src="../img/n/hall.webp" alt="" loading="lazy"><small class="kind kind--drop">1回から参加</small><strong>単発クラス</strong><span>1回</span><em><b>1,500</b>円</em></a>
+    <a class="plan" href="{RES}" {EXT}><img src="../img/n/evening-wide.webp" alt="" loading="lazy"><small class="kind kind--monthly">続けて通う</small><div class="plan__n"><strong>香寺クラス</strong><span>月2回</span></div><em><b>2,500</b>円から</em></a>
+    <a class="plan" href="{RES}" {EXT}><img src="../img/n/hall.webp" alt="" loading="lazy"><small class="kind kind--drop">1回から参加</small><div class="plan__n"><strong>単発クラス</strong><span>1回</span></div><em><b>1,500</b>円</em></a>
   </div>
   <div class="btns">{btn(RES,'体験レッスンを予約する')}{btn('#lesson','レッスン一覧を見る','line',False)}</div>
 </section>
@@ -134,10 +134,10 @@ bhtml = f'''<!doctype html>
 <section class="sec bg-asa">
   {hh('体験レッスンまでの流れ')}
   <ol class="flow">
-    <li data-n="一"><h3>クラスを選ぶ</h3><p>予約ページから、参加したいクラスと日時を選びます。</p></li>
-    <li data-n="二"><h3>ご予約</h3><p>必要事項を入力すれば完了です。すべてのクラスが事前予約制です。</p></li>
-    <li data-n="三"><h3>当日、会場へ</h3><p>動きやすい服装でお越しください。持ち物は予約完了メールでご案内します。</p></li>
-    <li data-n="四"><h3>レッスン後にご案内</h3><p>ご希望やライフスタイルに合わせて、続けやすいコースを一緒に考えます。</p></li>
+    <li data-n="1"><h3>クラスを選ぶ</h3><p>予約ページから、参加したいクラスと日時を選びます。</p></li>
+    <li data-n="2"><h3>ご予約</h3><p>必要事項を入力すれば完了です。すべてのクラスが事前予約制です。</p></li>
+    <li data-n="3"><h3>当日、会場へ</h3><p>動きやすい服装でお越しください。持ち物は予約完了メールでご案内します。</p></li>
+    <li data-n="4"><h3>レッスン後にご案内</h3><p>ご希望やライフスタイルに合わせて、続けやすいコースを一緒に考えます。</p></li>
   </ol>
   <div class="btns">{btn(RES,'体験レッスンを予約する')}</div>
 </section>
@@ -162,7 +162,8 @@ bhtml = f'''<!doctype html>
 </section>
 
 <section class="sec bg-asa" id="concept">
-  <div class="tate"><h2 class="vh">OFF THE MAT<br>という名前</h2><p>ヨガは、マットの上だけで終わるものではありません。呼吸を感じ、自分の心と身体に気づく時間は、マットを降りたあとの毎日でこそ活きてきます。</p></div>
+  {hh('OFF THE MATという名前')}
+  <div class="tate"><p>ヨガは、マットの上だけで終わるものではありません。呼吸を感じ、自分の心と身体に気づく時間は、マットを降りたあとの毎日でこそ活きてきます。</p></div>
   <img class="wide" src="../img/n/concept.webp" alt="砂丘でヨガのポーズをとるノーマン英代" loading="lazy">
   <p>公民館やお寺、もと小学校のホール。身近な場所で続けて約20年。仕事帰りの方も、子育て中の方も、もっと深く学びたい方も、ひとりひとりの「心地よい」を一緒に見つけていきます。</p>
 </section>
@@ -176,9 +177,9 @@ bhtml = f'''<!doctype html>
   </div>
   <div class="acc">
     <button class="acc__btn" aria-expanded="false" aria-controls="acc-career">資格・経歴を見る<i class="pm"></i></button>
-    <div class="acc__panel" id="acc-career"><ul class="acc__list"><li>全米ヨガアライアンス E-RYT（※要確認）</li><li>RYT200 指導者養成コース主宰</li><li>アーユルヴェーダ講座 講師</li><li>HORACグランフロント大阪クリニック ワークショップ講師</li></ul></div>
+    <div class="acc__panel" id="acc-career"><ul class="acc__list"><li>全米ヨガアライアンス E-RYT（※要確認）</li><li>RYT200 指導者養成コース主宰</li><li>アーユルヴェーダ講座 講師</li><li>HORACグランフロント大阪クリニック <span style="display:inline-block">ワークショップ講師</span></li></ul></div>
   </div>
-  <h3 class="team__h">クラスを担当する講師</h3>
+  <h3 class="hh team__h">クラスを担当する講師</h3>
   <ul class="team">{''.join(f'<li><b>{n}</b>{c}</li>' for n, c in TEACHERS)}</ul>
 </section>
 
