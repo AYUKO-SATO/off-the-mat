@@ -4,7 +4,7 @@
 使い方: python3 tools/build_b.py"""
 from build import *
 import re
-VB = 13
+VB = 14
 T = lambda n: f'<i class="tcy">{n}</i>'  # 縦書きの中の数字を横向きに1文字分で置く
 
 def vh(ja): return f'<h2 class="vh reveal">{ja}</h2>'
@@ -25,14 +25,6 @@ for i, (img, alt, catch, info, href, label) in enumerate(B_SLIDES):
       <p class="hero__catch">{catch}</p><p class="hero__info">{info}</p>
     </div>'''
 
-PIN = '<svg viewBox="0 0 12 15" aria-hidden="true"><path d="M6 .7a5.2 5.2 0 0 0-5.2 5.2C.8 9.6 6 14.2 6 14.2s5.2-4.6 5.2-8.3A5.2 5.2 0 0 0 6 .7Z"/><circle cx="6" cy="5.9" r="1.8"/></svg>'
-def venue(v):
-    """会場の行に Google マップへのリンクを付ける（地図の検索語は PLACES と共通）"""
-    out = []
-    for line in v.replace('野里（プレミアムクラス）', '野里 プレミアムクラス').split('<br>'):
-        hit = next(((n, q) for n, d, q in PLACES if n.split(' ')[0] in line), None)
-        out.append(f'<a class="ven" href="https://www.google.com/maps/search/?api=1&amp;query={quote(hit[1])}" {EXT} aria-label="{line} の地図を開く"><span>{line}</span><b>{PIN}MAP</b></a>' if hit else f'<span class="ven__sub">{line}</span>')
-    return ''.join(out)
 def blesson(l):
     rows = ''.join(f'<div><dt>{k}</dt><dd>{venue(v) if k == "会場" else v}</dd></div>' for k, v in l['rows'])
     return f'''

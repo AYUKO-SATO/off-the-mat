@@ -4,7 +4,7 @@
 import json, os
 from urllib.parse import quote
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-V = 46
+V = 50
 RES = 'https://tol-app.jp/s/offthematyoyaku'
 LINE = 'https://lin.ee/T4uqOp0'
 IG = 'https://www.instagram.com/offthematjapan/'
@@ -53,8 +53,17 @@ def btn(href, label, kind='fill', ext=True):
     return f'<a class="btn btn--{kind}" href="{href}" {EXT if ext else ""}>{label}</a>'
 NAV = '<div class="slider__nav"><button class="arw arw--prev" aria-label="前へ"></button><div class="dots"></div><button class="arw arw--next" aria-label="次へ"></button></div>'
 
+PIN = '<svg viewBox="0 0 12 15" aria-hidden="true"><path d="M6 .7a5.2 5.2 0 0 0-5.2 5.2C.8 9.6 6 14.2 6 14.2s5.2-4.6 5.2-8.3A5.2 5.2 0 0 0 6 .7Z"/><circle cx="6" cy="5.9" r="1.8"/></svg>'
+def venue(v):
+    """会場の行に Google マップへのリンクを付ける（地図の検索語は PLACES と共通）"""
+    out = []
+    for line in v.replace('野里（プレミアムクラス）', '野里 プレミアムクラス').split('<br>'):
+        hit = next(((n, q) for n, d, q in PLACES if n.split(' ')[0] in line), None)
+        out.append(f'<a class="ven" href="https://www.google.com/maps/search/?api=1&amp;query={quote(hit[1])}" {EXT} aria-label="{line} の地図を開く"><span>{line}</span><b>{PIN}MAP</b></a>' if hit else f'<span class="ven__sub">{line}</span>')
+    return ''.join(out)
+def narrow(v): return v.replace('公民館 ', '公民館<br>').replace('野里（プレミアムクラス）', '野里<br>プレミアムクラス')  # A案の細いカード用
 def lesson(l):
-    rows = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in l['rows'])
+    rows = ''.join(f'<div><dt>{k}</dt><dd>{venue(narrow(v)) if k == "会場" else v}</dd></div>' for k, v in l['rows'])
     return f'''
         <article class="lesson">
           <div class="lesson__img"><img src="img/n/{l['img']}.webp" alt="{l['name'].replace('<br>','・')}のイメージ" loading="lazy"><span class="lesson__tag kind--{l['group']}">{l['tag']}</span></div>

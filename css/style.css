@@ -140,7 +140,7 @@ body.menu-open{overflow:hidden}
 .slider{width:calc(100% + var(--side)*2);margin:0 calc(var(--side)*-1);display:flex;flex-direction:column;gap:18px}
 .slider__track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--side);scroll-padding:0 var(--side);scrollbar-width:none}
 .slider__track::-webkit-scrollbar{display:none}
-.slider__track>*{scroll-snap-align:start;flex:0 0 286px}
+.slider__track>*{scroll-snap-align:start;flex:0 0 302px}
 .slider__nav{display:flex;justify-content:center;align-items:center;gap:16px}
 .slider.is-static .slider__nav{display:none}
 .dots{display:flex;gap:8px}
@@ -166,11 +166,11 @@ body.menu-open{overflow:hidden}
 .lesson__img img[src*="temple"]{object-position:50% 100%}
 .lesson__tag{position:absolute;left:12px;top:12px;padding:6px 11px;font-size:14px;font-weight:500;line-height:1.4;color:var(--text);border:1px solid transparent}
 .lesson__tag.kind--monthly{background:var(--goldFill);border-color:var(--goldFill);color:#fff}.lesson__tag.kind--drop{background:var(--white);border-color:var(--gold);color:var(--goldText)}
-.lesson__body{flex:1;display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px}
+.lesson__body{flex:1;display:flex;flex-direction:column;gap:10px;padding:16px 16px 18px}
 .lesson h4{font:500 19px/1.5 var(--ja);letter-spacing:.04em}
 .lesson__body>p{line-height:1.7}
 .lesson dl{display:grid;gap:4px;padding-top:12px;border-top:1px solid var(--rule);margin-bottom:auto}
-.lesson dl>div{display:grid;grid-template-columns:34px 1fr;gap:14px;line-height:1.65}
+.lesson dl>div{display:grid;grid-template-columns:34px 1fr;gap:10px;line-height:1.65}
 .lesson dt{color:var(--goldText);font-weight:500;white-space:nowrap}
 .lesson dd{letter-spacing:.01em}
 .lesson__link{margin-top:8px;display:grid;place-items:center;min-height:46px;background:var(--ivory);color:var(--brown);font-weight:500;letter-spacing:.06em;transition:background .3s}
@@ -292,3 +292,10 @@ body.menu-open{overflow:hidden}
 
 .nb{white-space:nowrap}
 @media(max-width:374px){.hero__catch{font-size:28px;letter-spacing:.04em}}
+/* クラス紹介の会場 → Google マップ */
+.ven{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.ven span{font-feature-settings:"palt";letter-spacing:0;white-space:nowrap}
+.ven b{flex:none;display:inline-flex;align-items:center;gap:3px;font:400 14px/1 var(--en);letter-spacing:.02em;color:var(--goldText);border-bottom:1px solid var(--gold);padding:5px 0 4px}
+.ven svg{width:11px;height:14px;fill:none;stroke:currentColor;stroke-width:1.2}
+.ven__sub{display:block}
+p,dd,li,h3,h4{line-break:strict}
