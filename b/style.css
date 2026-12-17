@@ -177,8 +177,10 @@ body.menu-open{overflow:hidden}
 .ryt__list li::before{content:"";position:absolute;left:1px;top:calc(.875em - 1px);width:4px;height:4px;background:var(--gold);border-radius:50%}
 .ryt__list small{display:block;font-size:14px;color:var(--sub);line-height:1.5}
 
-.tate{writing-mode:vertical-rl;height:300px;justify-self:center;display:flex;flex-direction:column;gap:26px}
-.tate p{font:500 17px/2.1 var(--ja);letter-spacing:.1em;text-wrap:wrap}
+.duo--name{gap:14px}
+.duo--name img{height:auto;aspect-ratio:255/284;object-position:27% 50%}
+.tate{writing-mode:vertical-rl;font:500 23px/1.75 var(--ja);letter-spacing:.14em;white-space:nowrap;display:flex;flex-direction:column}
+.tate span+span{margin-top:2.28em}
 
 .prof__role{font-size:15px;color:var(--ki)}
 .prof h3{font:500 26px/1.5 var(--ja);letter-spacing:.1em}
@@ -252,3 +254,8 @@ body.menu-open{overflow:hidden}
 @media(max-width:374px){.plan__n strong{font-size:18px}.plan__n{gap:7px}}
 .plan img{margin-left:0}
 @media(max-width:349px){.plan__n{flex-wrap:wrap;gap:0 7px}}
+.ven{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ven b{flex:none;display:inline-flex;align-items:center;gap:4px;font:500 14px/1 var(--ja);letter-spacing:.04em;color:var(--ki);border-bottom:1px solid var(--gold);padding:5px 0 4px}
+.ven svg{width:11px;height:14px;fill:none;stroke:currentColor;stroke-width:1.2}
+.ven__sub{display:block}
+@media(max-width:374px){.lesson{padding-inline:14px}.lesson dl>div{gap:10px}.ven{gap:4px}}
