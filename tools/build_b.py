@@ -4,7 +4,7 @@
 使い方: python3 tools/build_b.py"""
 from build import *
 import re
-VB = 15
+VB = 16
 T = lambda n: f'<i class="tcy">{n}</i>'  # 縦書きの中の数字を横向きに1文字分で置く
 
 def vh(ja): return f'<h2 class="vh reveal">{ja}</h2>'
@@ -163,7 +163,7 @@ bhtml = f'''<!doctype html>
 
 <section class="sec bg-asa" id="concept">
   {hh('OFF THE MATという名前')}
-  <div class="duo duo--name"><img src="../img/n/concept.webp" alt="砂丘でヨガのポーズをとるノーマン英代" loading="lazy"><p class="tate"><span>マットを降りた</span><span>毎日でこそ。</span></p></div>
+  <img class="wide wide--name" src="../img/n/concept.webp" alt="砂丘でヨガのポーズをとるノーマン英代" loading="lazy">
   <p>ヨガは、マットの上だけで終わるものではありません。呼吸を感じ、自分の心と身体に気づく時間は、マットを降りたあとの毎日でこそ活きてきます。</p>
   <p>公民館やお寺、もと小学校のホール。身近な場所で続けて約20年。仕事帰りの方も、子育て中の方も、もっと深く学びたい方も、ひとりひとりの「心地よい」を一緒に見つけていきます。</p>
 </section>
